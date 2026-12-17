@@ -14,6 +14,13 @@
   .note{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#5f9e2a;color:#fff;
     font:500 14px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:10px 16px;border-radius:999px;
     box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap}
+  .intro{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px;transition:opacity .2s}
+  .intro.hide{opacity:0;pointer-events:none}
+  .intro .box{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:30px 28px 24px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.25);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  .intro .tag{display:inline-block;font-size:13px;font-weight:600;color:#5f9e2a;background:#5f9e2a14;padding:5px 10px;border-radius:999px}
+  .intro h2{margin:14px 0 8px;font-size:21px;line-height:1.4;color:#1d1d1f}
+  .intro p{margin:0;font-size:15px;line-height:1.6;color:#6e6e73}
+  .intro button{margin-top:22px;width:100%;height:48px;border:0;border-radius:10px;background:#5f9e2a;color:#fff;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
@@ -24,5 +31,17 @@
   <a class="hot" href="https://app.trywall.co" target="_blank" rel="noopener" title="고친 집으로 건축 문의" style="left:26.771%;top:88.830%;width:10.521%;height:1.358%"></a>
 </div>
 <div class="note">제안드리는 방식에 대한 예시 화면입니다 · 아래로 스크롤해 보세요</div>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT">
+  <div class="box">
+    <span class="tag">비욘드알 × 풀하우스</span>
+    <h2 id="introT">제안드리는 방식에 대한<br>예시 화면입니다</h2>
+    <p>풀하우스 실제 웹사이트를 임의로 구현한 예시입니다.<br>아래로 스크롤해 trywall이 들어간 모습을 확인해 보세요.</p>
+    <button type="button" id="introOk">확인</button>
+  </div>
+</div>
+<script>
+(function(){var d=document.getElementById("intro"),b=document.getElementById("introOk");function c(){d.classList.add("hide");document.removeEventListener("keydown",k);}function k(e){if(e.key==="Escape")c();}
+b.onclick=c;d.onclick=function(e){if(e.target===d)c();};document.addEventListener("keydown",k);})();
+</script>
 </body>
 </html>
