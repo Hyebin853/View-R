@@ -52,8 +52,8 @@
 (function(){var fl=document.getElementById("twfloat"),zone=document.getElementById("twzone"),closed=false;
 fl.querySelector(".shot").src=document.querySelector("img.tw").src;
 fl.querySelector(".shot").onclick=function(){zone.scrollIntoView({behavior:"smooth",block:"center"});};
-function place(){var vw=document.documentElement.clientWidth,pw=Math.min(vw,1920),m=(vw-pw)/2+pw*(1-1334/1920);
-  var mE=(vw-pw)/2+pw*(335/1920),w=Math.max(120,Math.min(240,mE-34)),gE=mE-w-Math.max(12,(mE-w)/2+4)+pw*(25/1920);fl.style.width=w+"px";fl.classList.toggle("sm",w<170);fl.style.right=Math.max(12,m-w-gE)+"px";}
+function place(){var vw=document.documentElement.clientWidth,pw=Math.min(vw,1920),G=28,pr=(vw-pw)/2+pw*(1334/1920);
+  var w=Math.max(120,Math.min(240,vw-pr-G-12));fl.style.width=w+"px";fl.classList.toggle("sm",w<170);fl.style.right=Math.max(12,vw-pr-G-w)+"px";}
 place();addEventListener("resize",place);
 new IntersectionObserver(function(es){var vis=es[0].isIntersecting;fl.classList.toggle("show",!vis&&!closed);fl.setAttribute("aria-hidden",vis||closed?"true":"false");},{threshold:0}).observe(zone);
 })();
